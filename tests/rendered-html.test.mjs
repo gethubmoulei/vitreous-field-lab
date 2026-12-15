@@ -130,7 +130,7 @@ test("language selection supports Chinese, English, automatic detection, and per
   assert.match(page, /className=\{`language-toggle/);
 });
 
-test("the settings panel prioritizes backgrounds, bundles scene photos, collapses from outside, and has reset only", async () => {
+test("the settings panel prioritizes backgrounds, bundles scene photos, collapses from outside, and includes the listing badge", async () => {
   const [page, css] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
@@ -148,7 +148,9 @@ test("the settings panel prioritizes backgrounds, bundles scene photos, collapse
   assert.match(page, /!target\.closest\("\.language-toggle"\)/);
   assert.match(css, /\.experience\{[^}]*touch-action:none/);
   assert.match(css, /\.panel\{[^}]*touch-action:pan-y/);
-  assert.match(page, /<div className="panel-actions"><button onClick=\{resetSimulation\}>/);
+  assert.match(page, /<div className="panel-actions">\s*<button onClick=\{resetSimulation\}>/);
+  const html = await render();
+  assert.match(html, /<a href="https:\/\/youquhome\.com\/12864\/" target="_blank" rel="noopener">\s*<img [^>]*src="https:\/\/img\.youquhome\.com\/badge\/youquhome-badge-cn-352\.png"[^>]*alt="已收录于有趣网址之家"/);
   assert.doesNotMatch(page, /setPaused|text\.pause|text\.continue/);
   assert.doesNotMatch(css, /panel-actions \.primary|status\.paused/);
   assert.match(css, /\.scene-sky\{background-image:url\(["']?\/images\/outdoor\.webp["']?\)\}/);
