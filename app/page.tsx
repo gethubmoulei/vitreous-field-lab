@@ -160,6 +160,7 @@ const translations = {
     panoramaZoom: "缩放大小",
     custom: "自定义",
     reset: "重置",
+    badgeAlt: "已收录于有趣网址之家",
     disclaimer: "这是一种视觉现象模拟，并非医学诊断。",
     adaptiveRendering: "三维自适应渲染",
   },
@@ -207,6 +208,7 @@ const translations = {
     panoramaZoom: "Zoom size",
     custom: "Custom",
     reset: "Reset",
+    badgeAlt: "Listed on YOUQUHOME",
     disclaimer: "This visual simulation is not a medical diagnosis.",
     adaptiveRendering: "Adaptive 3D rendering",
   },
@@ -1538,7 +1540,17 @@ export default function Home() {
             <p className="physics-note"><span>i</span>{text.physicsNote}</p>
           </section>
 
-          <div className="panel-actions"><button onClick={resetSimulation}>↺ {text.reset}</button></div>
+          <div className="panel-actions">
+            <button onClick={resetSimulation}>↺ {text.reset}</button>
+            <a href="https://youquhome.com/12864/" target="_blank" rel="noopener">
+              <img
+                src={`https://img.youquhome.com/badge/youquhome-badge-${language === "zh" ? "cn" : "en"}-352.png`}
+                width={176}
+                height={44}
+                alt={text.badgeAlt}
+              />
+            </a>
+          </div>
         </>}
       </aside>
 
